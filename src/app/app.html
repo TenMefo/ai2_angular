@@ -1,0 +1,15 @@
+<header class="site-header">
+  <div class="shell header-content">
+    <a class="brand" routerLink="/list">Rejestr osób</a>
+    <nav aria-label="Nawigacja główna">
+      <a routerLink="/list" routerLinkActive="active" ariaCurrentWhenActive="page">Lista osób</a>
+      <a routerLink="/add" routerLinkActive="active" ariaCurrentWhenActive="page">Dodaj osobę</a>
+    </nav>
+  </div>
+</header>
+
+<main class="shell">
+  <router-outlet></router-outlet>
+</main>
+
+<footer class="shell site-footer">Lab K · Mateusz Parciak · 55647</footer>

@@ -1,0 +1,51 @@
+.people {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.people li {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.people a {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 8px 12px;
+  border: 1px solid #dce5ee;
+  border-radius: 8px;
+  background: #f7f9fc;
+}
+
+.person-id {
+  color: #43576a;
+  white-space: nowrap;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.empty {
+  color: #43576a;
+}
+
+button {
+  background: #fff;
+  color: #96263b;
+  border: 1px solid #dcb6bf;
+  border-radius: 8px;
+  padding-inline: 12px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #fff0f2;
+}

@@ -1,0 +1,33 @@
+<section class="panel">
+  <h1>Dodaj osobę</h1>
+  <form #personForm="ngForm" (ngSubmit)="save(personForm)">
+    <fieldset>
+      <legend>Dane osobowe</legend>
+      <label>Imię
+        <input name="firstName" required [(ngModel)]="person.firstName">
+      </label>
+      <label>Nazwisko
+        <input name="lastName" required [(ngModel)]="person.lastName">
+      </label>
+      <label>Wiek
+        <input name="age" type="number" min="0" required [(ngModel)]="person.age">
+      </label>
+    </fieldset>
+    <fieldset>
+      <legend>Adres</legend>
+      <label>Miasto
+        <input name="city" required [(ngModel)]="person.address.city">
+      </label>
+      <label>Ulica
+        <input name="street" required [(ngModel)]="person.address.street">
+      </label>
+      <label>Kod pocztowy
+        <input name="postCode" required [(ngModel)]="person.address.postCode">
+      </label>
+    </fieldset>
+    <div class="actions">
+      <button type="submit" [disabled]="personForm.invalid">Zapisz osobę</button>
+      <a routerLink="/list">Anuluj</a>
+    </div>
+  </form>
+</section>

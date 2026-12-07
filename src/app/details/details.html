@@ -1,0 +1,17 @@
+<section class="panel">
+  <h1>Szczegóły osoby</h1>
+  <p class="person-id">ID osoby: {{ id }}</p>
+  @if (person; as selected) {
+    <dl>
+      <dt>Imię</dt><dd>{{ selected.firstName }}</dd>
+      <dt>Nazwisko</dt><dd>{{ selected.lastName }}</dd>
+      <dt>Wiek</dt><dd>{{ selected.age }}</dd>
+      <dt>Miasto</dt><dd>{{ selected.address.city }}</dd>
+      <dt>Ulica</dt><dd>{{ selected.address.street }}</dd>
+      <dt>Kod pocztowy</dt><dd>{{ selected.address.postCode }}</dd>
+    </dl>
+  } @else {
+    <p>Nie znaleziono osoby o tym identyfikatorze.</p>
+  }
+  <a routerLink="/list">Wróć do listy</a>
+</section>

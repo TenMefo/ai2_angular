@@ -1,0 +1,19 @@
+.person-id {
+  color: #43576a;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: minmax(100px, 140px) 1fr;
+  gap: 6px 12px;
+  margin-block: 0 16px;
+}
+
+dt {
+  font-weight: 600;
+}
+
+dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}

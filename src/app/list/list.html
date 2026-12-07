@@ -1,0 +1,19 @@
+<section class="panel">
+  <h1>Lista osób</h1>
+  <ul class="people">
+    @for (person of people; track $index; let index = $index) {
+      <li>
+        <a [routerLink]="['/details', index]">
+          <span class="person-id">ID {{ index }}</span>
+          {{ person.firstName }} {{ person.lastName }}
+        </a>
+        <button type="button" (click)="delete(index)"
+          [attr.aria-label]="'Usuń ' + person.firstName + ' ' + person.lastName">
+          Usuń
+        </button>
+      </li>
+    } @empty {
+      <li class="empty">Brak zapisanych osób.</li>
+    }
+  </ul>
+</section>
