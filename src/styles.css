@@ -3,17 +3,24 @@
   color: #14283b;
 }
 
+header, footer{
+  background-color: #174e81;
+  color: white;
+  padding: 10px 20px;
+  width: 100%;
+}
 * {
   box-sizing: border-box;
 }
-
+main {
+  padding: 10px 20px;
+}
 body {
   margin: 0;
   background: #f7f9fc url('/album.svg') repeat;
 }
 
 h1 {
-  margin: 0 0 16px;
   font-size: 1.75rem;
   line-height: 1.2;
 }
@@ -38,3 +45,4 @@ input {
   border-radius: 12px;
   padding: clamp(16px, 3vw, 24px);
 }
+
