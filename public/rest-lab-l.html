@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pl">
+<meta charset="utf-8">
+<title>Lab L - Zapytania REST</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body { margin: 0; font: 16px system-ui, sans-serif; color: #14283b; background: #f7f9fc; }
+  header { padding: 18px 24px; background: #174e81; color: #fff; font-size: 24px; font-weight: 700; }
+  main { padding: 20px; }
+  button { font: inherit; margin: 0 5px 8px 0; padding: 7px 10px; cursor: pointer; }
+  .panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; }
+  section { border: 1px solid #d2dbe4; background: #fff; padding: 14px; border-radius: 8px; }
+  h2 { margin: 0 0 10px; font-size: 18px; }
+  pre { font: 15px/1.35 ui-monospace, monospace; margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+</style>
+<header>Lab L - Zapytania REST</header>
+<main>
+  <div>
+    <button id="get">GET /todos</button>
+    <button id="post">POST /todos</button>
+    <button id="completed" disabled>PUT completed</button>
+    <button id="archived" disabled>PUT archived</button>
+  </div>
+  <div class="panels">
+    <section><h2>Żądanie</h2><pre id="request"></pre></section>
+    <section><h2>Odpowiedź</h2><pre id="response"></pre></section>
+  </div>
+</main>
+<script>
+  const api = 'http://127.0.0.1:54647/todos';
+  const get = document.querySelector('#get');
+  const post = document.querySelector('#post');
+  const completed = document.querySelector('#completed');
+  const archived = document.querySelector('#archived');
+  let sample;
+
+  async function send(method, url, body) {
+    document.querySelector('#request').textContent = method + ' ' + url +
+      (body ? '\nContent-Type: application/json\n\n' + JSON.stringify(body, null, 2) : '');
+    const output = document.querySelector('#response');
+    output.textContent = 'Wysyłanie żądania';
+    try {
+      const result = await fetch(url, {
+        method,
+        headers: body ? { 'Content-Type': 'application/json' } : {},
+        body: body ? JSON.stringify(body) : undefined,
+      });
+      const json = await result.json();
+      output.textContent = result.status + ' ' + result.statusText + '\n\n' +
+        JSON.stringify(json, null, 2);
+      return result.ok ? json : undefined;
+    } catch (error) {
+      output.textContent = error.message;
+    }
+  }
+
+  get.onclick = () => send('GET', api);
+  post.onclick = async () => {
+    post.disabled = true;
+    sample = await send('POST', api, {
+      title: 'Pierwsze zadanie', deadline: '2030-01-01', completed: false, archived: false,
+    });
+    post.disabled = !sample;
+    completed.disabled = !sample;
+  };
+  completed.onclick = async () => {
+    const updated = await send('PUT', api + '/' + sample.id, { ...sample, completed: true });
+    if (updated) {
+      sample = updated;
+      completed.disabled = true;
+      archived.disabled = false;
+    }
+  };
+  archived.onclick = async () => {
+    const updated = await send('PUT', api + '/' + sample.id, { ...sample, archived: true });
+    if (updated) archived.disabled = true;
+  };
+</script>

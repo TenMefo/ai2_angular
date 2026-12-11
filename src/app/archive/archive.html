@@ -1,0 +1,23 @@
+<section class="panel">
+  <h2>Archiwum</h2>
+
+  @if (error) {
+    <p class="error" role="alert">{{ error }}</p>
+  }
+
+  <ul>
+    @for (task of tasks; track task.id) {
+      <li>
+        <span>{{ task.title }}</span>
+        @if (task.deadline) {
+          <time [attr.datetime]="task.deadline">{{ task.deadline }}</time>
+        }
+        <button type="button" [disabled]="deleting" (click)="delete(task)">Usuń</button>
+      </li>
+    } @empty {
+      @if (ready) {
+        <li>Archiwum jest puste.</li>
+      }
+    }
+  </ul>
+</section>

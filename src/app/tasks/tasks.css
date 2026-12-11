@@ -1,0 +1,55 @@
+.tasks {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.tasks li {
+  display: flex;
+  gap: 8px 20px;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  border-top: 1px solid #d2dbe4;
+  padding: 9px 0;
+}
+
+time {
+  color: #43576a;
+}
+
+form {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+label {
+  display: grid;
+  gap: 3px;
+}
+
+form input {
+  min-width: 0;
+  max-width: 100%;
+  border: 1px solid #aebdcc;
+  border-radius: 6px;
+  padding: 5px 8px;
+}
+
+.task-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.completed .task-title span {
+  color: #43576a;
+  text-decoration: line-through;
+}
+
+.archive-button {
+  margin-top: 12px;
+}

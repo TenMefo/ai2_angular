@@ -1,0 +1,41 @@
+<section class="panel">
+  <h2>Bieżące zadania</h2>
+
+  @if (error) {
+    <p class="error" role="alert">{{ error }}</p>
+  }
+
+  <form (ngSubmit)="addTask()">
+    <label>Nazwa zadania
+      <input name="title" [(ngModel)]="newTask.title" required>
+    </label>
+    <label>Termin
+      <input name="deadline" type="date" [(ngModel)]="newTask.deadline">
+    </label>
+    <button type="submit" [disabled]="saving || archiving || !newTask.title.trim()">Dodaj</button>
+  </form>
+
+  <ul class="tasks">
+    @for (task of tasks; track task.id) {
+      <li [class.completed]="task.completed">
+        <label class="task-title">
+          <input type="checkbox" [(ngModel)]="task.completed" [disabled]="updating || archiving"
+            (change)="handleChange(task)">
+          <span>{{ task.title }}</span>
+        </label>
+        @if (task.deadline) {
+          <time [attr.datetime]="task.deadline">{{ task.deadline }}</time>
+        }
+      </li>
+    } @empty {
+      @if (ready) {
+        <li>Brak bieżących zadań.</li>
+      }
+    }
+  </ul>
+
+  <button class="archive-button" type="button" (click)="archiveCompleted()"
+    [disabled]="updating || archiving || saving || !hasCompleted()">
+    Archiwizuj ukończone
+  </button>
+</section>
