@@ -1,0 +1,29 @@
+html, body { min-height: 100%; }
+body { margin: 0; font-family: Roboto, Arial, sans-serif; }
+.cards { display: grid; gap: 12px; margin-bottom: 24px; }
+.cards mat-card-content { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.cards span { overflow-wrap: anywhere; }
+time { margin-left: auto; color: var(--mat-sys-tertiary); }
+[role=alert] { color: var(--mat-sys-error); }
+* { box-sizing: border-box; }
+body { font: 16px/1.5 system-ui, sans-serif; }
+html:not(.rose,.azure,.magenta,.cyan) {
+  --brand: #174e81;
+  --brand-text: white;
+  --mat-sys-primary: #174e81;
+  --mat-sys-surface: #f7f9fc;
+  --mat-sys-on-surface: #14283b;
+  --mat-sys-surface-container-lowest: white;
+  --mat-sys-outline-variant: #d2dbe4;
+}
+.panel {
+  display: block;
+  background: var(--mat-sys-surface-container-lowest);
+  border: 1px solid var(--mat-sys-outline-variant);
+  border-radius: 10px;
+  padding: 18px;
+}
+h2 { margin: 0 0 12px; }
+.panel button[matButton] { border-radius: 6px; }
+.cards mat-card { border-radius: 8px; }
+.cards mat-card-content:first-child:last-child { padding: 6px 12px; }

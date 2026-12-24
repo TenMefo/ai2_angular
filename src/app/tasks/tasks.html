@@ -1,0 +1,39 @@
+<section class="panel">
+<h2>Bieżące zadania</h2>
+@if (error) { <p role="alert">{{ error }}</p> }
+<form (ngSubmit)="addTask()">
+  <mat-form-field appearance="outline">
+    <mat-label>Nazwa zadania</mat-label>
+    <input matInput name="title" [(ngModel)]="newTask.title" required>
+    <mat-hint>Wpisz, co chcesz zrobić</mat-hint>
+  </mat-form-field>
+  <mat-form-field appearance="outline">
+    <mat-label>Termin</mat-label>
+    <input matInput name="deadline" [(ngModel)]="newTask.deadline"
+           [matDatepicker]="picker" readonly (click)="picker.open()">
+    <mat-datepicker-toggle matIconSuffix [for]="picker"/>
+    <mat-datepicker #picker/>
+    <mat-hint>Opcjonalnie wybierz datę</mat-hint>
+  </mat-form-field>
+  <button matButton="filled" type="submit" [disabled]="!canAddTask()">Dodaj</button>
+</form>
+
+<div class="cards">
+  @for (task of tasks; track task.id) {
+    <mat-card appearance="outlined">
+      <mat-card-content>
+        <mat-checkbox [(ngModel)]="task.completed" [disabled]="updating || archiving"
+                      (change)="handleChange(task)">
+          <span [class.completed]="task.completed">{{ task.title }}</span>
+        </mat-checkbox>
+        @if (task.deadline) { <time>{{ task.deadline }}</time> }
+      </mat-card-content>
+    </mat-card>
+  } @empty {
+    @if (ready) { <p>Brak bieżących zadań.</p> }
+  }
+</div>
+
+<button matButton="tonal" (click)="archiveCompleted()"
+        [disabled]="!canArchiveCompleted()">Archiwizuj ukończone</button>
+</section>

@@ -1,0 +1,23 @@
+<section class="panel">
+  <h2>Archiwum</h2>
+
+  @if (error) {
+    <p class="error" role="alert">{{ error }}</p>
+  }
+
+  <div class="cards">
+    @for (task of tasks; track task.id) {
+      <mat-card appearance="outlined"><mat-card-content>
+        <span>{{ task.title }}</span>
+        @if (task.deadline) {
+          <time [attr.datetime]="task.deadline">{{ task.deadline }}</time>
+        }
+        <button matButton="outlined" type="button" [disabled]="deleting" (click)="delete(task)">Usuń</button>
+      </mat-card-content></mat-card>
+    } @empty {
+      @if (ready) {
+        <p>Archiwum jest puste.</p>
+      }
+    }
+  </div>
+</section>

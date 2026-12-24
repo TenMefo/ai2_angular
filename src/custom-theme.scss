@@ -1,0 +1,16 @@
+@use '@angular/material' as mat;
+
+@mixin palette($primary, $tertiary) {
+  @include mat.theme((
+    color: (primary: $primary, tertiary: $tertiary),
+    typography: system-ui,
+    density: 0
+  ));
+}
+html { @include palette(mat.$azure-palette, mat.$blue-palette); }
+html.rose { @include palette(mat.$rose-palette, mat.$red-palette); }
+html.magenta { @include palette(mat.$magenta-palette, mat.$violet-palette); }
+html.cyan { @include palette(mat.$cyan-palette, mat.$orange-palette); }
+body { color-scheme: light; }
+html.dark body { color-scheme: dark; }
+body.mat-app-background { background-color: var(--mat-sys-surface); color: var(--mat-sys-on-surface); }

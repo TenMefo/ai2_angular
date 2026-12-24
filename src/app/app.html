@@ -1,0 +1,13 @@
+<mat-toolbar>
+  <h1>Task Manager</h1>
+  <nav aria-label="Nawigacja główna">
+    <a matButton routerLink="/tasks" routerLinkActive="current">Zadania</a>
+    <a matButton routerLink="/archive" routerLinkActive="current">Archiwum</a>
+  </nav>
+</mat-toolbar>
+
+<main>
+  <router-outlet></router-outlet>
+</main>
+
+<footer>Mateusz Parciak</footer>

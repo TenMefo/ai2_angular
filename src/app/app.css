@@ -1,0 +1,22 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background-image: url('/album.svg');
+}
+mat-toolbar, footer {
+  background: var(--brand, var(--mat-sys-primary));
+  color: var(--brand-text, var(--mat-sys-on-primary));
+  padding: 12px 20px;
+}
+mat-toolbar {
+  height: auto;
+  flex-direction: column;
+  align-items: flex-start;
+}
+h1 { font: bold 1.65rem/1.5 system-ui; margin: 0 0 4px; }
+nav { display: flex; gap: 18px; }
+nav a { color: inherit; padding: 0; font: 16px system-ui; min-width: 0; height: 32px; }
+nav a.current, nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+main { flex: 1; width: min(100%, 920px); margin-inline: auto; padding: 20px; }
+:host-context(.dark) { background-image: url("/album-dark.svg"); }

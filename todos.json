@@ -1,0 +1,32 @@
+{
+  "todos": [
+    {
+      "id": 1,
+      "title": "Hello World",
+      "deadline": "1900-01-01",
+      "completed": true,
+      "archived": false
+    },
+    {
+      "id": 2,
+      "title": "Hello Again World",
+      "deadline": "2000-01-01",
+      "completed": false,
+      "archived": false
+    },
+    {
+      "title": "Pierwsze zadanie",
+      "deadline": "2030-01-01",
+      "completed": true,
+      "archived": true,
+      "id": 3
+    },
+    {
+      "title": "Przygotować sprawozdanie",
+      "deadline": "2026-12-15",
+      "completed": true,
+      "archived": false,
+      "id": 4
+    }
+  ]
+}

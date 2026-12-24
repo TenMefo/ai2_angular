@@ -1,0 +1,12 @@
+form {
+  display: grid;
+  grid-template-columns: 1fr 240px auto;
+  align-items: start;
+  gap: 16px;
+  margin: 24px 0;
+}
+form button { margin-top: 8px; }
+.completed { text-decoration: line-through; }
+@media (max-width: 720px) {
+  form { grid-template-columns: 1fr; }
+}
